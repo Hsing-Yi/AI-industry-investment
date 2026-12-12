@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美中 AI 上市公司季度財報分析框架</title>
+<meta name="claude:search" content="一個以繁體中文撰寫的投資研究框架網站，說明如何在每季財報公布時，持續追蹤美國與中國約二十家 AI 產業鏈上市公司的財務、經營方向與產品走向。內容包括依晶片、雲端、模型平台、應用分層的覆蓋名單、單一公司分析模板、跨公司季度綜合、財報日曆時間軸、跨季追蹤表、檔案存放方式與排程任務提案。版面為白底黑字加紅色重點的瑞士時刻表風格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+TC:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#ececec);--acc:light-dark(#e4002b,#ff4361);--grey:light-dark(#666,#9c9c9c);--line:light-dark(#dedede,#2c2c2c);--panel:light-dark(#f3f3f3,#191919)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 Archivo,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+h1,h2,.disp{font-family:Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;font-weight:800;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5vw,52px);margin:0 0 .35em}
+h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 .5em}
+h3{font-size:18px;margin:1.4em 0 .4em}
+p,li{max-width:72ch}
+code{font:600 .9em "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere;background:var(--panel);padding:.05em .3em;border-radius:3px}
+pre{overflow-x:auto;background:var(--panel);border-left:3px solid var(--ink);padding:14px 16px;margin:0;font:13.5px/1.6 "JetBrains Mono",ui-monospace,monospace}
+pre code{background:none;padding:0;font-weight:400}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+header.top{border-bottom:6px solid var(--ink);padding:14px max(4vw,16px);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+header.top b{font-family:Archivo,"Noto Sans TC";font-stretch:112%;font-weight:800;font-size:20px}
+header.top span{color:var(--grey);font-size:14px}
+nav.row{display:flex;gap:6px;overflow-x:auto;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);background:var(--bg);z-index:5}
+@media(min-width:900px){nav.row{position:sticky;top:0}}
+nav.row a{flex:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav.row a:hover{border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 80px}
+section{padding-top:28px;margin-top:40px;border-top:3px solid var(--ink)}
+section:first-child{border:0;margin-top:0}
+.lede{font-size:19px;max-width:62ch}
+.meta{color:var(--grey);font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px}
+@media(min-width:960px){.hero{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 0}
+.figs div{border-top:3px solid var(--ink);padding-top:6px}
+.figs b{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo,sans-serif;font-stretch:112%}
+.figs span{font-size:13.5px;color:var(--grey)}
+.loop{counter-reset:s;display:grid;gap:0;border-left:3px solid var(--acc);padding-left:0;margin:0;list-style:none}
+.loop li{position:relative;padding:12px 0 12px 54px;border-bottom:1px solid var(--line);max-width:none}
+.loop li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:10px;font:800 26px/1 Archivo,sans-serif;font-stretch:112%;color:var(--acc)}
+.loop b{display:block;font-size:17px}
+.loop span{font-size:14.5px;color:var(--grey)}
+.loop em{font-style:normal;font-size:13px;background:var(--panel);padding:2px 8px;border-radius:999px;margin-left:6px;color:var(--ink)}
+.layer{margin-top:22px}
+.layer h3{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:0 0 4px;padding-top:12px;border-top:1px solid var(--ink)}
+.layer h3 small{font-weight:400;color:var(--grey);font-size:14.5px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:760px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.colh{font-size:13px;color:var(--grey);margin:10px 0 2px;font-weight:600}
+details.co{border-bottom:1px solid var(--line)}
+details.co summary{cursor:pointer;padding:9px 0;display:flex;gap:10px;align-items:baseline;list-style:none;min-height:44px}
+details.co summary::-webkit-details-marker{display:none}
+details.co summary code{background:none;padding:0;color:var(--acc);min-width:6.5em}
+details.co summary i{font-style:normal;color:var(--grey);font-size:13px;margin-left:auto;white-space:nowrap}
+details.co ul{margin:0 0 10px;padding-left:1.2em;font-size:15px}
+details.co p{margin:0 0 8px;font-size:14px;color:var(--grey)}
+.tag{font-size:12.5px;border:1px solid var(--line);padding:0 6px;border-radius:4px;color:var(--grey)}
+.tmpl{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:860px){.tmpl{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px}}
+.tmpl div{border-top:1px solid var(--line);padding:12px 0}
+.tmpl b{font-size:17px}
+.tmpl b span{color:var(--acc);font-family:Archivo,sans-serif;font-weight:800;margin-right:8px}
+.tmpl ul{margin:6px 0 0;padding-left:1.2em;font-size:15px}
+.btn{font:600 14px Archivo,"Noto Sans TC",sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer;border-radius:0}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tl{margin-top:14px}
+.tl .axis{display:grid;grid-template-columns:8.5em minmax(0,1fr);font-size:12.5px;color:var(--grey)}
+.tl .ticks{position:relative;height:22px;border-bottom:2px solid var(--ink)}
+.tl .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.tl .r{display:grid;grid-template-columns:8.5em minmax(0,1fr);align-items:center;min-height:28px;border-bottom:1px solid var(--line);font-size:14px}
+.tl .r>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:6px}
+.tl .lane{position:relative;height:28px}
+.tl .band{position:absolute;top:0;bottom:0;background:var(--panel)}
+.tl .dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink)}
+.tl .dot.est{background:var(--bg);border:2px solid var(--ink)}
+.tl .dot.next{background:var(--acc);border-color:var(--acc)}
+.tl .lab{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;white-space:nowrap;color:var(--grey)}
+.tl .today{position:absolute;top:0;bottom:0;border-left:2px dashed var(--acc)}
+.wh{font-size:13px;font-weight:600;padding:10px 0 2px;color:var(--acc)}
+.waves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:18px}
+.waves div{border-top:3px solid var(--ink);padding-top:6px;font-size:14.5px}
+.waves b{display:block;font-size:15.5px}
+.waves i{font-style:normal;color:var(--acc);font-weight:600;font-size:13.5px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:12px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
+.key{border-left:6px solid var(--acc);background:var(--panel);padding:14px 18px;margin:18px 0}
+.key p{margin:.3em 0}
+.sched{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:12px}
+@media(min-width:900px){.sched{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sched div{border:2px solid var(--ink);padding:14px 16px}
+.sched div.rec{border-color:var(--acc)}
+.sched b{display:block;font-size:17px;margin-bottom:2px}
+.sched .when{font:600 14px "JetBrains Mono",monospace;color:var(--acc)}
+.sched ol,.sched ul{padding-left:1.2em;font-size:14.5px;margin:8px 0 0}
+.q{counter-reset:q;list-style:none;padding:0}
+.q li{counter-increment:q;padding:10px 0 10px 40px;position:relative;border-bottom:1px solid var(--line)}
+.q li::before{content:counter(q);position:absolute;left:4px;font:800 22px/1.2 Archivo,sans-serif;color:var(--acc)}
+footer{border-top:6px solid var(--ink);padding:18px max(4vw,16px);font-size:13.5px;color:var(--grey)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--grey)}.stack td:empty{display:none}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.tl .axis,.tl .r{grid-template-columns:6.5em minmax(0,1fr)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><b>美中 AI 財報季度研究</b><span>框架 v1 · 2026 年 12 月 12 日 · 下一個財報季：2026 Q4（日曆季）</span></header>
+<nav class="row" aria-label="章節">
+  <a href="#overview">運作方式</a><a href="#universe">覆蓋名單</a><a href="#template">單一公司模板</a><a href="#synthesis">季度綜合</a><a href="#calendar">財報日曆</a><a href="#tracker">追蹤表</a><a href="#storage">存放結構</a><a href="#schedule">排程提案</a><a href="#confirm">待你確認</a>
+</nav>
+<main>
+
+<section id="overview">
+ <div class="hero">
+  <div>
+   <h1>每季財報一出，24 小時內有分析，季末有全產業結論</h1>
+   <p class="lede">24 家美中 AI 產業鏈公司（23 家上市、OpenAI 未上市）依價值鏈分四層。每家公司公布財報後，依同一份模板產出單一公司分析並寫進追蹤表；每一波財報結束做層內小結；整季結束出一份跨公司、跨國的綜合報告。</p>
+   <div class="figs">
+    <div><b>24</b><span>家公司（美 14、中 10）</span></div>
+    <div><b>4</b><span>個價值鏈層</span></div>
+    <div><b>5</b><span>波財報節奏</span></div>
+    <div><b>3</b><span>層產出</span></div>
+   </div>
+  </div>
+  <ol class="loop" aria-label="每季循環">
+   <li><b>財報季前一週：更新日曆</b><span>確認各公司正式公告的日期，把推估日改成確定日</span><em>每季 1 次</em></li>
+   <li><b>公司公布後 24 小時內：單一公司分析</b><span>讀新聞稿、投資人簡報、法說會逐字稿，依模板寫一頁分析</span><em>每家每季 1 份</em></li>
+   <li><b>寫入追蹤表</b><span>營收、年增、關鍵 KPI、指引、管理層語氣、論點影響，各 1 筆</span><em>只增不改</em></li>
+   <li><b>每一波結束：層內小結</b><span>例如四大雲端業者全部公布後，比較資本支出與雲端 AI 營收</span><em>每季 4–5 份</em></li>
+   <li><b>季末：季度綜合報告</b><span>美中對照、資金流向、主題變化、投資觀點調整</span><em>每季 1 份</em></li>
+  </ol>
+ </div>
+</section>
+
+<section id="universe">
+ <h2>覆蓋名單：24 家，依價值鏈分四層</h2>
+ <p>每一層都有美國與中國的對照組，才能比較兩地在同一環節的進度。點開公司看每季必追的指標。台積電不屬美中，但它最早公布、又是所有 AI 晶片的代工者，因此列為參考指標。</p>
+ <div class="key"><p><b>模型商：</b>Anthropic（2026/11 上市，ANT）與 SpaceX（2026/2 併購 xAI，6 月上市，SPCX）已有季報，照一般流程分析。OpenAI 未上市，改用事件追蹤：年化營收報導、融資與估值、算力合約、產品發布、IPO 進度，並用微軟、甲骨文、輝達等上游財報交叉驗證，每季在綜合報告中整理一次。</p></div>
+ <div id="layers"></div>
+ <h3>候選名單（未納入，可替換）</h3>
+ <p class="meta">美光 MU、超微電腦 SMCI、Arista ANET、Vertiv VRT（電力散熱）、Salesforce CRM、ServiceNow NOW、Apple AAPL、Tesla TSLA；中國：海光信息 688041、華虹半導體 1347.HK、金山雲 KC、商湯 0020.HK、美團 3690.HK。未上市、只在季度綜合中帶到的：DeepSeek、字節跳動、月之暗面、Mistral。</p>
+</section>
+
+<section id="template">
+ <h2>單一公司分析模板：8 個區塊，一頁讀完</h2>
+ <p>每份分析都用同樣的順序，方便跨公司、跨季比較。來源以公司一手資料為主：財報新聞稿、10-Q/10-K 或港交所、巨潮資訊公告、投資人簡報、法說會逐字稿。</p>
+ <div class="tmpl" id="tmpl"></div>
+ <p style="margin-top:16px"><button class="btn" id="copyT" type="button">複製 Markdown 模板</button> <span class="meta" id="copyMsg" aria-live="polite"></span></p>
+</section>
+
+<section id="synthesis">
+ <h2>季度綜合報告：回答五個問題</h2>
+ <p>季度綜合不是把 21 份分析接起來，而是回答整條產業鏈這一季發生了什麼變化。</p>
+ <div class="tmpl">
+  <div><b><span>1</span>資金流：資本支出往哪走</b><ul><li>四大雲端 + 甲骨文 + 中國三大雲的資本支出合計與全年指引</li><li>對照輝達、博通、超微的 AI 營收：投入與營收的落差有沒有擴大</li></ul></div>
+  <div><b><span>2</span>變現：AI 營收追得上嗎</b><ul><li>雲端 AI 營收、模型 API、Copilot / AIP 等可量化的 AI 收入</li><li>投入產出比與折舊壓力</li></ul></div>
+  <div><b><span>3</span>美中對照</b><ul><li>同一層的美中公司並排：成長率、資本支出、毛利率</li><li>出口管制、國產替代（中芯、寒武紀）、開源模型定價戰</li></ul></div>
+  <div><b><span>4</span>產品與技術路線</b><ul><li>新晶片架構、自研 ASIC、模型世代、Agent 與推理需求</li><li>本季出現的新敘事與被放棄的舊敘事</li></ul></div>
+  <div><b><span>5</span>投資觀點變化</b><ul><li>每層一句話結論：強化、不變、削弱</li><li>追蹤表中論點變化的公司清單與理由</li><li>下季要驗證的三到五個假設</li></ul></div>
+  <div><b><span>+</span>層內小結（每波結束）</b><ul><li>同層公司的 KPI 並排表</li><li>該波最重要的一個意外</li><li>對下一波公司的預期修正</li></ul></div>
+ </div>
+</section>
+
+<section id="calendar">
+ <h2 id="calTitle">財報日曆</h2>
+ <p>實心點是公司已公告的日期，空心點是依去年同期推估的日期，每季財報季前一週改為正式日期。紅色是下一個要分析的公司。美股日期為美東時間，台北通常是隔天早上可讀到。</p>
+ <div class="tl" id="tl"></div>
+ <div class="waves" id="waves"></div>
+</section>
+
+<section id="tracker">
+ <h2>跨季追蹤表：每家每季一筆，只增不改</h2>
+ <p>這張表是整個系統的記憶。每次分析完成就新增一列，事後修正另加註記而不覆蓋，這樣才看得出管理層說法和市場預期怎麼隨時間變。下表是 2026 Q3 已查到的試填資料，2026 Q4 財報季起正式填滿全部公司。</p>
+ <div class="scroll"><table class="stack" id="trk"><thead><tr><th>公司</th><th>日曆季</th><th>公司財報季</th><th>營收</th><th>年增</th><th>關鍵 KPI</th><th>下季指引</th><th>語氣</th><th>論點</th><th>來源</th></tr></thead><tbody></tbody></table></div>
+ <p class="meta">語氣與論點欄位在正式分析時填寫：語氣 ↑ 樂觀 / → 持平 / ↓ 保守；論點 強化 / 不變 / 削弱。</p>
+</section>
+
+<section id="storage">
+ <h2>存放結構：一個網站、一個資料夾，按日曆季歸檔</h2>
+ <p>所有分析都存在專案共用資料夾，這個網站從同一份資料產生，每完成一份分析就重新發佈一次。各公司財年不同（輝達 1 月底、微軟 6 月、阿里 3 月、甲骨文 5 月），所以統一用日曆季命名，公司自己的季別寫在每份分析的開頭。</p>
+ <pre><code>ai-earnings-site/
+├── index.html              網站本體（本頁）
+├── data/
+│   ├── universe.js         覆蓋名單與每家必追 KPI
+│   ├── calendar.js         當季財報日曆（每季換一次）
+│   └── tracker.js          跨季追蹤表（只增不改）
+└── reports/
+    ├── CQ4-2026/
+    │   ├── NVDA.md         單一公司分析
+    │   ├── ...
+    │   ├── wave-1-cloud.md 層內小結
+    │   └── synthesis.md    季度綜合報告
+    └── CQ1-2027/ ...</code></pre>
+ <div class="key"><p><b>命名規則：</b>資料夾 <code>CQ季-年</code>，檔名用股票代號。網站新增「本季報告」分頁，列出已完成與待完成的公司。</p><p><b>網站更新：</b>每份分析完成後重新發佈同一個網址，舊版本在版本歷史中保留。</p></div>
+</section>
+
+<section id="schedule">
+ <h2>排程任務提案：建議採用 A + C，尚未建立</h2>
+ <p>排程任務會在指定時間自動啟動一個 Claude 工作階段來執行分析。以下三種方式擇一或組合，<b>確認後才會建立</b>。時間皆為台北時間。</p>
+ <div class="sched">
+  <div class="rec"><b>A. 財報季每日巡檢（建議）</b><span class="when">財報季內 週二至週六 09:00</span>
+   <ol><li>讀 <code>calendar.js</code>，找出前一個交易日已公布的公司</li><li>逐家依模板寫分析，存到 <code>reports/CQ季/</code></li><li>新增追蹤表資料列，重新發佈網站</li><li>在專案中回報完成清單</li></ol>
+   <p class="meta">優點：日期變動也不漏；沒有公司公布的日子幾分鐘就結束。</p></div>
+  <div><b>B. 每家公司單次排程</b><span class="when">各公司公布日隔天 09:00</span>
+   <ul><li>每季建立約 23 個一次性任務</li><li>依日曆精準觸發</li></ul>
+   <p class="meta">缺點：公司改期時要手動調整，每季要重建。</p></div>
+  <div class="rec"><b>C. 週末小結與季度綜合（建議）</b><span class="when">財報季內 每週六 10:00；季末一次</span>
+   <ul><li>每週六：檢查本週完成的波次，若整波公布完就寫層內小結</li><li>季末（約 3 月底、4 月底）：寫季度綜合報告</li><li>財報季開始前一週：更新下一季日曆</li></ul></div>
+ </div>
+ <div class="key"><p><b>可先試跑：</b>甲骨文 12 月 14 日（美東，盤後）公布 FQ2 FY27，台北時間 12 月 15 日早上可做第一份分析，用來驗證模板。</p></div>
+</section>
+
+<section id="confirm">
+ <h2>待你確認</h2>
+ <ol class="q">
+  <li>覆蓋名單 24 家是否要調整？例如加入美光、海光，或拿掉台積電、科大訊飛。</li>
+  <li>排程方式：採用 A + C，或只要 C（自己決定何時分析單一公司）？</li>
+  <li>分析深度：每份單一公司分析以一頁（約 800–1,200 字）為準，還是要更深的長文版？</li>
+  <li>是否要先用甲骨文 12 月 14 日的財報試跑一次？</li>
+ </ol>
+</section>
+</main>
+<footer>日期來源：<a href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-Sets-the-Date-for-its-Second-Quarter-Fiscal-Year-2027-Earnings-Announcement/default.aspx">Oracle 公告</a>、<a href="https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027">NVIDIA FQ3 FY27 新聞稿</a>、<a href="https://www.simianx.ai/stories/magnificent-7-earnings-dates-results-tracker">美國科技股 2026 Q3 財報日</a>、<a href="https://news.ifyouspent.com/en/news/china-tech-earnings-preview-alibaba-tencent-jd-baidu-november-2026">中國科技股 2026 年 11 月財報日</a>、<a href="https://www.investing.com/news/stock-market-news/china-ai-majors-zhipu-minimax-surge-on-report-of-potential-hang-seng-inclusion-4705765">智譜、MiniMax 港股代號</a>、<a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering">Anthropic IPO</a>、<a href="https://www.cbsnews.com/news/spacex-stock-price-ipo-spcx-initial-public-offering/">SpaceX IPO</a>、<a href="https://axios.com/2026/10/20/spacex-earnings-ai-elon-musk">SpaceX Q3 2026</a>。推估日期以去年同期為準，非公司公告。本頁為研究框架，不構成投資建議。</footer>
+
+<script src="data/universe.js"></script>
+<script src="data/calendar.js"></script>
+<script src="data/tracker.js"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=window.UNIVERSE||[],L=window.LAYERS||[],C=window.CALENDAR||[],W=window.WAVES||[],T=window.TRACKER||[];
+const by=Object.fromEntries(U.map(c=>[c.t,c]));
+
+// 覆蓋名單
+const co=c=>`<details class="co"><summary><code>${esc(c.t)}</code><span>${esc(c.n)}</span><i>${c.cad==='P'?'未上市 · 事件追蹤':`財年結束 ${esc(c.fy)}${c.cad==='H'?' · 半年報':''}`}</i></summary>${c.note?`<p>${esc(c.note)}</p>`:''}<ul>${c.kpi.map(k=>`<li>${esc(k)}</li>`).join('')}</ul><p><a href="${esc(c.ir)}">${/^ANT$|^SPCX$/.test(c.t)?'來源':c.cad==='P'?'公司新聞':'投資人關係網站'}</a></p></details>`;
+document.getElementById('layers').innerHTML=L.map(l=>{
+  const us=U.filter(c=>c.layer===l.id&&c.mkt==='US'),cn=U.filter(c=>c.layer===l.id&&c.mkt==='CN');
+  return `<div class="layer"><h3>${esc(l.name)} <small>${esc(l.q)}</small></h3><div class="cols"><div><div class="colh">美國（${us.length}）</div>${us.map(co).join('')}</div><div><div class="colh">中國（${cn.length}）</div>${cn.map(co).join('')}</div></div></div>`;
+}).join('');
+
+// 模板
+const TM=[
+ ['一句話結論','本季最重要的一件事','論點：強化 / 不變 / 削弱','與上季結論的差異'],
+ ['財務表現','營收、毛利率、營業利益、EPS：對比市場預期與去年同期','分部營收（例如資料中心、雲端、廣告）','現金流、資本支出、存貨、應收、負債'],
+ ['指引與預期差','下季與全年指引 vs 市場共識','指引上調或下修的原因','隱含的下半年成長率'],
+ ['經營方向','管理層本季強調的三個重點','資本配置：投資、併購、回購、股利','組織調整、地緣政治、監管、出口管制'],
+ ['產品走向','新產品與路線圖時程','客戶採用的具體證據（客戶名、用量、訂單）','定價與競爭態勢'],
+ ['法說會重點','分析師最關心的問題','管理層迴避或改口之處','關鍵用語與上季逐字比較'],
+ ['必追 KPI 更新','依覆蓋名單中該公司的 KPI 清單逐項填寫','寫入追蹤表一列'],
+ ['風險與下季觀察','新增或解除的風險','下季要驗證的二到三個假設','對同層與上下游公司的連帶影響']
+];
+document.getElementById('tmpl').innerHTML=TM.map((s,i)=>`<div><b><span>${i+1}</span>${esc(s[0])}</b><ul>${s.slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+const md=`# {公司}（{代號}）{日曆季} 財報分析\n公司財報季：{例 FQ4 FY27（2026/11–2027/1）}｜公布日：{YYYY-MM-DD}｜分析日：{YYYY-MM-DD}\n\n`+TM.map((s,i)=>`## ${i+1}. ${s[0]}\n`+s.slice(1).map(x=>`- ${x}：`).join('\n')).join('\n\n')+`\n\n## 來源\n- 新聞稿：\n- 投資人簡報：\n- 法說會逐字稿：\n`;
+const msg=document.getElementById('copyMsg');
+document.getElementById('copyT').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(md);msg.textContent='已複製';}catch(e){msg.textContent='瀏覽器不允許複製，請改從專案資料夾的模板檔取用';}});
+
+// 日曆時間軸
+const t0=Date.parse('2026-12-01'),t1=Date.parse('2027-05-01'),pct=d=>((Date.parse(d)-t0)/(t1-t0)*100).toFixed(2);
+const now=new Date(),todayISO=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+const upcoming=C.filter(e=>e.d>=todayISO).sort((a,b)=>a.d<b.d?-1:1);
+const nextKey=upcoming[0]?upcoming[0].t+upcoming[0].d:'';
+const months=['2026-12-01','2027-01-01','2027-02-01','2027-03-01','2027-04-01'],mn=['12月','1月','2月','3月','4月'];
+const md2=d=>`${Number(d.slice(5,7))}/${Number(d.slice(8))}`;
+const todayLine=(todayISO>='2026-12-01'&&todayISO<'2027-05-01')?`<div class="today" style="left:${pct(todayISO)}%"></div>`:'';
+let html=`<div class="axis"><span></span><div class="ticks">${months.map((m,i)=>`<span style="left:${pct(m)}%">${mn[i]}</span>`).join('')}</div></div>`;
+for(const w of W){
+  const rows=C.filter(e=>e.wave===w.n).sort((a,b)=>a.d<b.d?-1:1);
+  if(!rows.length)continue;
+  html+=`<div class="wh">${esc(w.name)}</div>`;
+  for(const e of rows){
+    const c=by[e.t]||{n:e.t},p=+pct(e.d),cls=e.t+e.d===nextKey?'next':(e.ok?'':'est');
+    const lab=p>70?`right:${(100-p+1.5).toFixed(2)}%`:`left:calc(${p}% + 12px)`;
+    html+=`<div class="r"><span title="${esc(c.n)}">${esc(e.t)}</span><div class="lane">${todayLine}<div class="dot ${cls}" style="left:${p}%" title="${esc(c.n)} ${esc(e.d)}"></div><div class="lab" style="${lab}">${md2(e.d)}${e.ok?'':' 預估'} · ${esc(e.fq)}</div></div></div>`;
+  }
+}
+document.getElementById('tl').innerHTML=html;
+document.getElementById('calTitle').textContent=`財報日曆：${(window.CYCLE||{}).name||''}，12 月中到 4 月底分五波`;
+document.getElementById('waves').innerHTML=W.map(w=>`<div><i>${esc(w.when)}</i><b>${esc(w.name)}</b>${esc(w.what)}</div>`).join('');
+
+// 追蹤表
+const tone={up:'↑',flat:'→',down:'↓'},view={stronger:'強化',same:'不變',weaker:'削弱'};
+document.querySelector('#trk tbody').innerHTML=T.map(r=>`<tr><td><b>${esc(r.t)}</b><br><span class="meta">${esc((by[r.t]||{}).n)}</span></td><td>${esc(r.cq)}</td><td>${esc(r.fq)}</td><td>${esc(r.rev)}</td><td>${esc(r.yoy)}</td><td>${esc(r.kpi)}</td><td>${esc(r.guide)}</td><td>${esc(tone[r.tone]||'')}</td><td>${esc(view[r.view]||'')}</td><td>${r.src?`<a href="${esc(r.src)}">來源</a>`:''}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
