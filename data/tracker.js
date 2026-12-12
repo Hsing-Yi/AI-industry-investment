@@ -1,20 +1,28 @@
-// 跨季追蹤表：每家公司每季一筆，只增不改（修正時加註 fix 欄）。
-// cq: 日曆季；rev: 營收（原幣）；yoy: 年增；kpi: 最關鍵的一個指標；guide: 下季指引；
-// tone: 管理層語氣 up / flat / down；view: 對投資論點的影響 stronger / same / weaker；src: 來源
+// 跨季追蹤表：每家公司每季一筆，只增不改（修正時加 fix 欄）。
+// tone: up / flat / down；view: stronger / same / weaker（論點影響）
 window.TRACKER = [
-  {t:'NVDA', cq:'CQ3-2026', fq:'FQ3 FY27', rev:'US$115.8B', yoy:'+103%', kpi:'資料中心 US$107.6B',
-   guide:'FQ4 營收 US$130B ±3%', tone:'', view:'', status:'seed',
-   src:'https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027'},
-  {t:'AVGO', cq:'CQ3-2026', fq:'FQ4 FY26', rev:'', yoy:'', kpi:'AI 半導體 US$22.3B（+245%）',
-   guide:'FQ1 營收 US$38.7B；AI 營收 > US$26B；FY27 AI 目標上調至 US$125B', tone:'', view:'', status:'seed',
-   src:'https://siliconangle.com/2026/12/09/its-business-as-usual-for-broadcom-as-ai-chip-sales-surge-245-driving-another-earnings-and-revenue-beat/'},
-  {t:'688256.SS', cq:'CQ3-2026', fq:'2026 Q3', rev:'RMB 3.53B', yoy:'約 +100%', kpi:'單季淨利年增約 148%',
-   guide:'A 股不提供指引', tone:'', view:'', status:'seed',
-   src:'https://fourweekmba.com/ai-cambricon-q3-sales-double-to-3-53b-yuan-below-estimates/'},
-  {t:'SPCX', cq:'CQ3-2026', fq:'Q3 2026', rev:'US$14.58B', yoy:'約 +US$9B', kpi:'AI 部門 US$7.56B（約 3 倍）；Q3 資本支出 US$19.59B',
-   guide:'', tone:'', view:'', status:'seed', src:'https://axios.com/2026/10/20/spacex-earnings-ai-elon-musk'},
-  {t:'ANT', cq:'CQ4-2026', fq:'IPO', rev:'', yoy:'', kpi:'2026/11/18 以每股 US$83 定價，11/19 於 Nasdaq 掛牌',
-   guide:'首份財報預估 2027 年 3 月', tone:'', view:'', status:'seed', src:'https://www.anthropic.com/news/anthropic-prices-initial-public-offering'},
-  {t:'OpenAI', cq:'CQ4-2026', fq:'未上市', rev:'', yoy:'', kpi:'11 月底年化營收約 US$50B，兩個月來大致持平（WSJ 報導）',
-   guide:'Brockman：IPO 最可能在 2027 年', tone:'', view:'', status:'seed', src:'https://fourweekmba.com/ai-brockman-says-2027-is-most-likely-for-an-openai-ipo/'}
+  {"t":"NVDA","cq":"CQ3-2026","fq":"FQ3 FY27（2026/8–10）","d":"2026-11-17","kpi":"資料中心占營收 93%；中國資料中心營收：0（指引假設）","guide":"FQ4 營收 US$130B ±3%","tone":"up","view":"same","src":"https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"},
+  {"t":"AMD","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-11-03","kpi":"資料中心營收季增與占比（約 64%）；Helios 客戶數：5 家","guide":"Q4 營收約 US$17B ±3%，年增約 66%、季增 27%","tone":"up","view":"stronger","src":"https://247wallst.com/cards/amd-q3-2026-earnings-amd-01m6hmj4zqap5g5ben7dy2zv78"},
+  {"t":"AVGO","cq":"CQ3-2026","fq":"FQ4 FY26（2026/8–11/1）","d":"2026-12-09","kpi":"AI 營收占總營收 63%；FY27 AI 目標 US$125B","guide":"FQ1 FY27 營收約 US$38.7B（共識 US$37.2B）；AI 晶片 US$26.0B；調整後營業利益率約 66%","tone":"up","view":"same","src":"https://stockanalysis.com/news/avgo-q4-fy2026-earnings-beat/"},
+  {"t":"TSM","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-10-20","kpi":"HPC 占比 68%（季增 22%）；2nm 占比 8%","guide":"Q4 營收 US$52.3–54.3B；毛利率 65–67%","tone":"up","view":"stronger","src":"https://futurumgroup.com/insights/tsmc-q3-fy-2026-earnings-beat-and-raise-on-ai-and-hpc-demand/"},
+  {"t":"0981.HK","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-11-12","kpi":"產能利用率 97.3%（季增 3.6 個百分點）；先進製程 / AI 營收：未揭露","guide":"Q4 營收季增 4–6%；毛利率 26–28%","tone":"up","view":"stronger","src":"https://technode.global/2026/11/13/smic-q3-profit-ai-demand-revenue/"},
+  {"t":"688256.SS","cq":"CQ3-2026","fq":"2026 Q3","d":"2026-10-23","kpi":"存貨 RMB 11.66B；營業現金流：負","guide":"A 股不提供指引","tone":"up","view":"same","src":"https://www.scmp.com/tech/tech-trends/article/3371959/cambricons-third-quarter-profit-surges-148-us210m-amid-push-replace-nvidia-chips"},
+  {"t":"MSFT","cq":"CQ3-2026","fq":"FQ1 FY27（2026/7–9）","d":"2026-10-28","kpi":"Azure 年增 48%；商業 RPO US$677B（年增 73%）","guide":"FQ2 營收 US$96–97.1B","tone":"up","view":"stronger","src":"https://siliconangle.com/2026/10/28/microsofts-stock-rises-on-solid-earnings-and-revenue-beat-with-azure-growing-48/"},
+  {"t":"AMZN","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-10-29","kpi":"AWS 年增 39%；AWS 待履約訂單 US$578B","guide":"Q4 營收 US$240–247B；營業利益 US$28.5–33.5B","tone":"up","view":"stronger","src":"https://www.datastudios.org/post/amazon-q3-2026-results-aws-39-percent-growth-46-billion-220-billion-capex"},
+  {"t":"ORCL","cq":"CQ3-2026","fq":"FQ1 FY27（2026/6–8）","d":"2026-09-10","kpi":"RPO US$664B（年增 US$209B）；OCI 年增 121%","guide":"FQ2 營收成長 30–34%；雲端成長 64–70%","tone":"up","view":"same","src":"https://www.oracle.com/news/announcement/q1fy27-earnings-release-2026-09-10/"},
+  {"t":"CRWV","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-11-10","kpi":"待履約訂單 US$132.5B；現金 US$4.12B","guide":"2026 營收 US$13.0–13.3B；資本支出 US$37–39B","tone":"up","view":"same","src":"https://pulse2.com/coreweave-record-q3-revenue-reaches-3-66-billion-as-backlog-grows-to-132-5-billion/"},
+  {"t":"BABA","cq":"CQ3-2026","fq":"FQ2 FY27（2026/7–9）","d":"2026-11-19","kpi":"雲業務年增 53%；AI 產品營收 RMB 17.9B","guide":"未給數字指引；CFO：維持有紀律的 AI 投資，以 ROIC 為準並追求正自由現金流","tone":"up","view":"stronger","src":"https://thenextweb.com/news/alibaba-results-profit-triples-ai-cloud-revenue-53"},
+  {"t":"GOOGL","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-10-28","kpi":"Cloud 年增 103%；每分鐘 token 約 320 億","guide":"2026 資本支出上修至 US$195–205B","tone":"up","view":"stronger","src":"https://aiweekly.co/alerts/alphabet-posts-1276b-q3-with-google-cloud-up-103-to-307b-as-2027-capex-set-to"},
+  {"t":"META","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-10-21","kpi":"廣告曝光年增 10%、單價年增 14%；Family DAP 36.4 億","guide":"Q4 營收 US$73–76B","tone":"up","view":"same","src":"https://www.morningstar.com/news/pr-newswire/20261021sf75627/meta-reports-third-quarter-2026-results"},
+  {"t":"ANT","cq":"CQ3-2026","fq":"2026 上半年（S-1）","d":"2026-10-26","kpi":"淨收入留存率約 900%（定義寬鬆）；年營收逾 US$1M 客戶 1,900+","guide":"S-1 未提供下半年預測；Reuters 引述分析師估年底年化營收可達 US$110B","tone":"up","view":"stronger","src":"https://www.anthropic.com/news/anthropic-prices-initial-public-offering"},
+  {"t":"SPCX","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-10-20","kpi":"AI 部門占營收 52%","guide":"來源未提及公司指引；S&P 分析師估資本支出 2026 年 US$69.9B、2028 年 US$194.3B","tone":"up","view":"stronger","src":"https://axios.com/2026/10/20/spacex-earnings-ai-elon-musk"},
+  {"t":"OpenAI","cq":"CQ3-2026","fq":"事件追蹤（未上市）","d":"2026-12-09","kpi":"年化營收 US$50B；最新估值 US$1.25T","guide":"Brockman（12/8）：IPO 最可能在 2027 年；Altman 9 月稱 2026 年不上市","tone":"flat","view":"weaker","src":"https://fourweekmba.com/ai-brockman-says-2027-is-most-likely-for-an-openai-ipo/"},
+  {"t":"0700.HK","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-11-18","kpi":"營銷服務年增 19%；研發 RMB 32.4B（年增 42%）","guide":"未給數字指引；管理層稱現金資本支出已在高峰","tone":"flat","view":"same","src":"https://valueaddvc.com/pulse/tencent-q3-2026-revenue-207b-ai-capex-225-percent-2026"},
+  {"t":"BIDU","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-11-16","kpi":"AI 雲基礎設施年增 94%；網路行銷年減 22%","guide":"未給數字指引","tone":"flat","view":"same","src":"https://zacks.com/stock/news/3031254/baidu-q3-earnings-miss-ai-cloud-strength-offsets-ad-weakness"},
+  {"t":"2513.HK","cq":"CQ3-2026","fq":"2026 上半年（中報）","d":"2026-08-31","kpi":"API 營收占比 86.5%；ARR 約 US$1.6B","guide":"港股不提供指引；8 月底 ARR 約 US$1.6B","tone":"up","view":"stronger","src":"https://m.thepaper.cn/newsDetail_forward_33985806"},
+  {"t":"0100.HK","cq":"CQ3-2026","fq":"2026 上半年（中報）","d":"2026-08-31","kpi":"企業客戶與開發者 200 萬+；7 月 token 消耗為 1 月的 20 倍","guide":"預期下半年毛利率持續改善","tone":"up","view":"stronger","src":"https://m.thepaper.cn/newsDetail_forward_33985806"},
+  {"t":"PLTR","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-11-02","kpi":"美國商業年增 148%；Rule of 40：158%","guide":"Q4 營收 US$2.649–2.653B","tone":"up","view":"stronger","src":"https://siliconangle.com/2026/11/02/palantir-beats-q3-forecasts-as-us-commercial-revenue-overtakes-government-for-first-time/"},
+  {"t":"1024.HK","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-11-19","kpi":"DAU 4.173 億（年增 0.3%）；可靈營收：本季未揭露","guide":"未給數字指引","tone":"flat","view":"weaker","src":"https://fourweekmba.com/ai-kuaishou-sales-fall-11-as-rd-jumps-42-in-kling-ai-push/"},
+  {"t":"1810.HK","cq":"CQ3-2026","fq":"Q3 2026","d":"2026-11-24","kpi":"汽車、AI 與新業務營業虧損 RMB 3.4B；研發 RMB 9.2B","guide":"未給數字指引；預期記憶體高價持續到 2027 上半年","tone":"down","view":"weaker","src":"https://thenextweb.com/news/xiaomi-q3-2026-earnings-profit-falls-memory-costs-ev-ai-loss"},
+  {"t":"002230.SZ","cq":"CQ3-2026","fq":"2026 Q3","d":"2026-10-19","kpi":"研發占營收 25%+；合約負債年初至今 +54.8%","guide":"A 股不提供指引","tone":"up","view":"same","src":"https://finance.sina.cn/2026-10-20/detail-inivwith0932115.d.html"}
 ];

@@ -103,15 +103,22 @@ th{border-bottom:2px solid var(--ink);font-weight:600;white-space:nowrap}
 .q{counter-reset:q;list-style:none;padding:0}
 .q li{counter-increment:q;padding:10px 0 10px 40px;position:relative;border-bottom:1px solid var(--line)}
 .q li::before{content:counter(q);position:absolute;left:4px;font:800 22px/1.2 Archivo,sans-serif;color:var(--acc)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.filt .btn.on{background:var(--ink);color:var(--bg)}
+.rep summary{flex-wrap:wrap}.rep summary .v{font-size:12.5px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);margin-left:auto;white-space:nowrap}
+.rep summary .v.stronger{border-color:var(--acc);color:var(--acc)}.rep summary .v.weaker{background:var(--panel)}
+.rep .one{flex-basis:100%;font-size:15px;color:var(--ink);padding:2px 0 4px}
+.rep .body{display:grid;grid-template-columns:minmax(0,1fr);column-gap:28px;padding-bottom:12px}@media(min-width:860px){.rep .body{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rep .body div{border-top:1px solid var(--line);padding:8px 0}.rep .body b{font-size:14.5px}.rep .body ul{margin:4px 0 0}
+.rep .src{grid-column:1/-1;font-size:13.5px;color:var(--grey)}
 footer{border-top:6px solid var(--ink);padding:18px max(4vw,16px);font-size:13.5px;color:var(--grey)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--grey)}.stack td:empty{display:none}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.tl .axis,.tl .r{grid-template-columns:6.5em minmax(0,1fr)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="top"><b>美中 AI 財報季度研究</b><span>框架 v1 · 2026 年 12 月 12 日 · 下一個財報季：2026 Q4（日曆季）</span></header>
+<header class="top"><b>美中 AI 財報季度研究</b><span>v1 · 2026 年 12 月 12 日 · 已收錄 2026 Q3 · 下一個財報季：2026 Q4</span></header>
 <nav class="row" aria-label="章節">
-  <a href="#overview">運作方式</a><a href="#universe">覆蓋名單</a><a href="#template">單一公司模板</a><a href="#synthesis">季度綜合</a><a href="#calendar">財報日曆</a><a href="#tracker">追蹤表</a><a href="#storage">存放結構</a><a href="#schedule">排程提案</a><a href="#confirm">待你確認</a>
+  <a href="#overview">運作方式</a><a href="#synth">2026 Q3 綜合</a><a href="#reports">2026 Q3 個股</a><a href="#universe">覆蓋名單</a><a href="#template">單一公司模板</a><a href="#synthesis">季度綜合</a><a href="#calendar">財報日曆</a><a href="#tracker">追蹤表</a><a href="#storage">存放結構</a><a href="#schedule">排程提案</a><a href="#confirm">待你確認</a>
 </nav>
 <main>
 
@@ -119,7 +126,7 @@ footer{border-top:6px solid var(--ink);padding:18px max(4vw,16px);font-size:13.5
  <div class="hero">
   <div>
    <h1>每季財報一出，24 小時內有分析，季末有全產業結論</h1>
-   <p class="lede">24 家美中 AI 產業鏈公司（23 家上市、OpenAI 未上市）依價值鏈分四層。每家公司公布財報後，依同一份模板產出單一公司分析並寫進追蹤表；每一波財報結束做層內小結；整季結束出一份跨公司、跨國的綜合報告。</p>
+   <p class="lede">第一版已收錄 2026 Q3 全部 24 家的分析與季度綜合。24 家美中 AI 產業鏈公司（23 家上市、OpenAI 未上市）依價值鏈分四層。每家公司公布財報後，依同一份模板產出單一公司分析並寫進追蹤表；每一波財報結束做層內小結；整季結束出一份跨公司、跨國的綜合報告。</p>
    <div class="figs">
     <div><b>24</b><span>家公司（美 14、中 10）</span></div>
     <div><b>4</b><span>個價值鏈層</span></div>
@@ -135,6 +142,20 @@ footer{border-top:6px solid var(--ink);padding:18px max(4vw,16px);font-size:13.5
    <li><b>季末：季度綜合報告</b><span>美中對照、資金流向、主題變化、投資觀點調整</span><em>每季 1 份</em></li>
   </ol>
  </div>
+</section>
+
+<section id="synth">
+ <h2 id="synTitle"></h2>
+ <p class="lede" id="synLead"></p>
+ <div class="tmpl" id="synBlocks"></div>
+ <p class="meta">論點判斷為第一版，依本季財報與公開報導整理，之後每季在追蹤表中更新。</p>
+</section>
+
+<section id="reports">
+ <h2>2026 Q3 個股分析：24 家，依模板八個區塊</h2>
+ <p>各公司財年不同，一律以最近一次公布、涵蓋 2026 年 7–9 月的財報歸入 2026 Q3；智譜、MiniMax 只有半年報，Anthropic 用上市前公開說明書（S-1），OpenAI 為事件追蹤。點開公司看完整分析。</p>
+ <div class="filt" role="group" aria-label="篩選"><button class="btn on" data-f="all" type="button">全部</button><button class="btn" data-f="stronger" type="button">論點強化</button><button class="btn" data-f="same" type="button">不變</button><button class="btn" data-f="weaker" type="button">削弱</button></div>
+ <div id="rep"></div>
 </section>
 
 <section id="universe">
@@ -175,8 +196,8 @@ footer{border-top:6px solid var(--ink);padding:18px max(4vw,16px);font-size:13.5
 
 <section id="tracker">
  <h2>跨季追蹤表：每家每季一筆，只增不改</h2>
- <p>這張表是整個系統的記憶。每次分析完成就新增一列，事後修正另加註記而不覆蓋，這樣才看得出管理層說法和市場預期怎麼隨時間變。下表是 2026 Q3 已查到的試填資料，2026 Q4 財報季起正式填滿全部公司。</p>
- <div class="scroll"><table class="stack" id="trk"><thead><tr><th>公司</th><th>日曆季</th><th>公司財報季</th><th>營收</th><th>年增</th><th>關鍵 KPI</th><th>下季指引</th><th>語氣</th><th>論點</th><th>來源</th></tr></thead><tbody></tbody></table></div>
+ <p>這張表是整個系統的記憶。每次分析完成就新增一列，事後修正另加註記而不覆蓋，這樣才看得出管理層說法和市場預期怎麼隨時間變。目前收錄 2026 Q3 共 24 筆，2026 Q4 起每家公司公布後新增一筆。</p>
+ <div class="scroll"><table class="stack" id="trk"><thead><tr><th>公司</th><th>日曆季</th><th>公司財報季</th><th>公布日</th><th>關鍵 KPI</th><th>下季指引</th><th>語氣</th><th>論點</th><th>來源</th></tr></thead><tbody></tbody></table></div>
  <p class="meta">語氣與論點欄位在正式分析時填寫：語氣 ↑ 樂觀 / → 持平 / ↓ 保守；論點 強化 / 不變 / 削弱。</p>
 </section>
 
@@ -230,6 +251,7 @@ footer{border-top:6px solid var(--ink);padding:18px max(4vw,16px);font-size:13.5
 <script src="data/universe.js"></script>
 <script src="data/calendar.js"></script>
 <script src="data/tracker.js"></script>
+<script src="data/reports-CQ3-2026.js"></script>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -284,7 +306,22 @@ document.getElementById('waves').innerHTML=W.map(w=>`<div><i>${esc(w.when)}</i><
 
 // 追蹤表
 const tone={up:'↑',flat:'→',down:'↓'},view={stronger:'強化',same:'不變',weaker:'削弱'};
-document.querySelector('#trk tbody').innerHTML=T.map(r=>`<tr><td><b>${esc(r.t)}</b><br><span class="meta">${esc((by[r.t]||{}).n)}</span></td><td>${esc(r.cq)}</td><td>${esc(r.fq)}</td><td>${esc(r.rev)}</td><td>${esc(r.yoy)}</td><td>${esc(r.kpi)}</td><td>${esc(r.guide)}</td><td>${esc(tone[r.tone]||'')}</td><td>${esc(view[r.view]||'')}</td><td>${r.src?`<a href="${esc(r.src)}">來源</a>`:''}</td></tr>`).join('');
+document.querySelector('#trk tbody').innerHTML=T.map(r=>`<tr><td><b>${esc(r.t)}</b><br><span class="meta">${esc((by[r.t]||{}).n)}</span></td><td>${esc(r.cq)}</td><td>${esc(r.fq)}</td><td>${esc(r.d)}</td><td>${esc(r.kpi)}</td><td>${esc(r.guide)}</td><td>${esc(tone[r.tone]||'')}</td><td>${esc(view[r.view]||'')}</td><td>${r.src?`<a href="${esc(r.src)}">來源</a>`:''}</td></tr>`).join('');
+// 季度報告
+const RQ=(window.REPORTS||{})['CQ3-2026'];
+if(RQ){
+  const S=RQ.synthesis;
+  document.getElementById('synTitle').textContent=S.title;
+  document.getElementById('synLead').textContent=S.lead;
+  document.getElementById('synBlocks').innerHTML=S.blocks.map((b,i)=>`<div><b><span>${i+1}</span>${esc(b[0])}</b><ul>${b[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+  const VL={stronger:'論點強化',same:'論點不變',weaker:'論點削弱'};
+  const sec=[['fin','財務表現'],['guide','指引與預期差'],['strat','經營方向'],['prod','產品走向'],['call','法說會重點'],['kpi','必追 KPI'],['risk','風險與下季觀察']];
+  const card=r=>{const c=by[r.t]||{n:r.t};return `<details class="co rep" data-v="${esc(r.v)}"><summary><code>${esc(r.t)}</code><span>${esc(c.n)}</span><span class="v ${esc(r.v)}">${VL[r.v]||''}</span><span class="one">${esc(r.one)}</span></summary><p>${esc(r.fq)} · 公布日 ${esc(r.d)}</p><div class="body">${sec.map(([k,h])=>`<div><b>${h}</b><ul>${(r[k]||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}<div class="src">來源：${r.src.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('、')}</div></div></details>`;};
+  const repEl=document.getElementById('rep');
+  const draw=f=>{repEl.innerHTML=L.map(l=>{const its=RQ.items.filter(r=>(by[r.t]||{}).layer===l.id&&(f==='all'||r.v===f));return its.length?`<div class="layer"><h3>${esc(l.name)}</h3>${its.map(card).join('')}</div>`:'';}).join('');};
+  draw('all');
+  for(const b of document.querySelectorAll('.filt .btn'))b.addEventListener('click',()=>{for(const x of document.querySelectorAll('.filt .btn'))x.classList.toggle('on',x===b);draw(b.dataset.f);});
+}
 }
 </script>
 </body>
