@@ -7,6 +7,7 @@
 3. 營收與產品展望
 
 - `index.html`：網站本體
+- `compare.html`：Anthropic、Google、OpenAI 營運效率與模型策略比較
 - `data/companies-CQ3-2026.js`：2026 Q3 各公司資料
 - `archive/`：先前的框架資料（覆蓋名單、財報日曆、追蹤表、分析），目前未在網站上顯示
 
