@@ -55,6 +55,38 @@ li{margin:3px 0}
 .ol{font-size:13px;font-weight:600;color:var(--grey);margin:10px 0 2px}
 .ol:first-of-type{margin-top:0}
 .src{font-size:12.5px;color:var(--grey);margin-top:12px}
+.map{margin:22px 0 8px}
+.map h2{font:800 20px/1.2 Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;margin:0 0 4px}
+.map>p{margin:0 0 12px;color:var(--grey);font-size:13.5px}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:3px solid var(--ink)}
+.mg .ch{font-size:13px;font-weight:600;color:var(--grey);padding:8px 0 6px;border-bottom:1px solid var(--line)}
+.mg .ch.c0{display:none}
+.mg .ly{grid-column:1/-1;display:flex;align-items:baseline;gap:8px;margin:0;padding:12px 0 6px;font:600 14px Archivo,"Noto Sans TC",sans-serif;background:none;border:0;color:var(--ink);cursor:pointer;text-align:start}
+.mg .ly small{color:var(--grey);font-weight:400;font-size:12.5px}
+.mg .ly:hover{color:var(--acc)}
+.mg .cl{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.mg .cl+.cl{padding-left:10px;border-left:1px solid var(--line)}
+.mg .ar{grid-column:1/-1;height:0;position:relative}
+.mg .ar::after{content:"↓";position:absolute;left:0;top:-11px;background:var(--bg);color:var(--grey);font-size:13px;line-height:20px;padding:0 6px}
+.tl{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:8px;padding:5px 10px;min-width:132px;flex:1 1 132px;max-width:210px;background:var(--panel);border-left:3px solid var(--line);text-decoration:none;font-size:13px;line-height:1.3}
+.tl code{font:700 11.5px Archivo,monospace;color:var(--grey)}
+.tl b{grid-column:1/-1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl em{grid-row:1;grid-column:2;font-size:12.5px;font-style:normal;font-weight:600;font-variant-numeric:tabular-nums;color:var(--grey)}
+.tl.up em{color:var(--acc)}.tl.up{border-left-color:var(--acc)}
+.tl.dn{border-left-color:var(--grey)}
+.tl:hover{outline:1px solid var(--ink)}
+@media(min-width:760px){
+ .mg{grid-template-columns:150px minmax(0,1fr) minmax(0,1fr)}
+ .mg .ch.c0{display:block}
+ .mg .ly{grid-column:auto;flex-direction:column;gap:2px;padding:10px 12px 12px 0;border-bottom:1px solid var(--line)}
+ .mg .cl{padding-top:10px}
+ .mg .cl{padding-left:10px;border-left:1px solid var(--line)}
+
+ .mg .ar::after{left:12px}
+}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:12.5px;color:var(--grey)}
+.lg i{display:inline-block;width:3px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--acc)}
+.lg i.dn{background:var(--grey)}
 footer{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 40px;border-top:6px solid var(--ink);font-size:13px;color:var(--grey)}
 </style>
 </head>
@@ -65,7 +97,7 @@ footer{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 40px;border-top
  <p style="margin-top:8px"><a href="compare.html" style="font-weight:600;color:var(--ink)">Anthropic、Google、OpenAI 營運效率比較 →</a></p>
 </header>
 <nav aria-label="依產業鏈篩選"><div id="filt"></div></nav>
-<main id="list"></main>
+<main><section class="map" aria-labelledby="mapH"><h2 id="mapH">產業鏈地圖</h2><p>由上游到下游：晶片供給算力、雲端出租算力、模型做成平台、應用賣給終端。每格是一家公司的 Q3 營收年增率，點公司跳到詳細財報，點左側分層只看該層。</p><div class="mg" id="mg"></div><div class="lg"><span><i></i>營收年增</span><span><i class="dn"></i>營收年減</span><span>Anthropic 為 S-1 揭露的上半年數字；OpenAI 無財報</span></div></section><div id="list"></div></main>
 <footer>標「推算」的數字由公開數字加減而得，非公司直接揭露。業務占比依各公司揭露的分部計算，部分為百分比口徑。來源列在每家公司下方。本頁為資料整理，不構成投資建議。</footer>
 <script src="data/companies-CQ3-2026.js"></script>
 <script>
@@ -92,10 +124,19 @@ const card=c=>`<article id="${esc(c.t.replace(/\W/g,'-'))}">
  </div>
  <div class="src">來源：${c.src.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join('、')}</div>
 </article>`;
+const CN=t=>/\.(HK|SS|SZ)$/.test(t)||t==='BABA'||t==='BIDU';
+const SUB={chip:'GPU、ASIC、晶圓代工',cloud:'資料中心與算力租賃',model:'基礎模型與 AI 平台',app:'企業軟體與消費終端'};
+const sn=n=>n.replace(/（(.*?)）/,(m,x)=>/參考/.test(x)?'（參考）':'');
+const tile=c=>{const y=c.q.yoy||'',up=/^\+|倍/.test(y),dn=/^-/.test(y);return `<a class="tl ${up?'up':dn?'dn':''}" href="#${esc(c.t.replace(/\W/g,'-'))}"><code>${esc(c.t)}</code><b>${esc(sn(c.n))}</b><em>${y&&y!=='—'?esc(y.replace(/^約\s*/,'')):'無財報'}</em></a>`;};
+document.getElementById('mg').innerHTML='<div class="ch c0">分層</div><div class="ch">美國</div><div class="ch">中國</div>'+LAY.slice(1).map(([id,name],i)=>{const its=CO.filter(c=>c.layer===id);return `${i?'<div class="ar" aria-hidden="true"></div>':''}<button type="button" class="ly" data-f="${id}">${esc(name)}<small>${SUB[id]}</small></button><div class="cl">${its.filter(c=>!CN(c.t)).map(tile).join('')}</div><div class="cl">${its.filter(c=>CN(c.t)).map(tile).join('')}</div>`;}).join('');
 const list=document.getElementById('list'),filt=document.getElementById('filt');
 const draw=f=>{list.innerHTML=LAY.slice(1).filter(([id])=>f==='all'||f===id).map(([id,name])=>{const its=CO.filter(c=>c.layer===id);return its.length?`<h2 class="lh">${esc(name)}（${its.length}）</h2>${its.map(card).join('')}`:''}).join('');};
 filt.innerHTML=LAY.map(([id,n])=>`<button type="button" data-f="${id}" aria-pressed="${id==='all'}">${n}</button>`).join('');
-filt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;for(const x of filt.querySelectorAll('button'))x.setAttribute('aria-pressed',x===b);draw(b.dataset.f);});
+const pick=f=>{for(const x of filt.querySelectorAll('button'))x.setAttribute('aria-pressed',x.dataset.f===f);draw(f);};
+filt.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(b.dataset.f);});
+const mg=document.getElementById('mg');
+mg.addEventListener('click',e=>{const b=e.target.closest('.ly');if(b){pick(b.dataset.f);list.scrollIntoView({behavior:'smooth'});return;}
+ const a=e.target.closest('.tl');if(a&&!document.querySelector(a.getAttribute('href'))){pick('all');}});
 draw('all');
 }
 </script>
