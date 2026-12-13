@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic、Google、OpenAI 營運效率比較</title>
+<meta name="claude:search" content="以繁體中文比較 Anthropic、Google（Alphabet）、OpenAI 三家前沿模型公司的 token 效率與營運能力：每美元可買的 token 數、服務量、每美元算力或成本帶來的營收、企業 AI API 支出份額與比率、現金、未來一年算力承諾，以及各家的模型發展策略。每個數字標示為公司揭露、媒體報導或推算。資料截至 2026 年 12 月 13 日。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Archivo:wght@400;600&family=Noto+Sans+TC:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#ececec);--acc:light-dark(#e4002b,#ff4361);--grey:light-dark(#666,#9c9c9c);--line:light-dark(#e2e2e2,#2c2c2c);--panel:light-dark(#f4f4f4,#191919);--bar:light-dark(#111,#ddd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{border-bottom:6px solid var(--ink);padding:22px max(4vw,16px) 16px;max-width:1240px;margin:0 auto}
+.back{font-size:14px;font-weight:600;display:inline-block;margin-bottom:10px}
+h1{font:800 clamp(28px,4.4vw,44px)/1.08 Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;margin:0 0 8px}
+header p{margin:0;color:var(--grey);font-size:14.5px;max-width:84ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);display:flex;gap:8px;overflow-x:auto}
+nav a{flex:none;font:600 14px Archivo,"Noto Sans TC",sans-serif;border:1px solid var(--line);padding:8px 14px;border-radius:999px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+nav a:hover{border-color:var(--ink)}
+main{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 64px}
+h2{font:800 22px/1.2 Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;margin:44px 0 4px;padding-bottom:6px;border-bottom:3px solid var(--ink)}
+h3{margin:22px 0 8px;font-size:13px;font-weight:600;color:var(--grey);border-top:2px solid var(--ink);padding-top:6px}
+.lede{color:var(--grey);font-size:14.5px;margin:8px 0 0;max-width:84ch}
+.key{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-top:16px}
+@media(min-width:900px){.key{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}}
+.key>div{border-top:2px solid var(--ink);padding:10px 0 14px}
+.key b{display:block;font-size:19px;margin-bottom:4px}
+.key p{margin:0;font-size:14.5px}
+.tw{overflow-x:auto;margin-top:12px}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:start;vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--line)}
+thead th{font-size:13px;color:var(--grey);font-weight:600;border-top:0;border-bottom:2px solid var(--ink)}
+tbody th{font-weight:600;width:22%}
+td{width:26%}
+td .v{font-weight:800;font-size:16px;display:block;line-height:1.3}
+td .n{color:var(--grey);font-size:12.5px;display:block}
+tr.grp th{font-size:12.5px;color:var(--acc);font-weight:800;padding-top:18px;border-top:0}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:0 6px;border-radius:999px;margin-left:4px;vertical-align:1px;border:1px solid var(--line);color:var(--grey);white-space:nowrap}
+.tag.d{border-color:var(--ink);color:var(--ink)}
+.tag.e{border-color:var(--acc);color:var(--acc)}
+.bars{display:grid;gap:10px;margin:10px 0 4px;max-width:760px}
+.br{display:grid;grid-template-columns:minmax(7em,12em) minmax(0,1fr) 6.2em;column-gap:12px;align-items:center;font-size:14px}
+.br .tr{height:14px;background:var(--panel)}
+.br .tr i{display:block;height:100%;background:var(--bar)}
+.br.hi .tr i{background:var(--acc)}
+.br .val{text-align:end;font-weight:600;font-variant-numeric:tabular-nums}
+.br .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grid3{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px}
+@media(min-width:900px){.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grid3 ul{margin:0;padding-left:1.1em;font-size:14.5px}
+.grid3 li{margin:4px 0}
+.grid3 .sum{font-weight:600;margin:0 0 6px;font-size:15px}
+.note{font-size:13px;color:var(--grey);margin:8px 0 0;max-width:90ch}
+ol.src{font-size:12.5px;color:var(--grey);padding-left:1.4em;columns:2 360px;column-gap:28px}
+ol.src li{margin:2px 0;break-inside:avoid}
+footer{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 40px;border-top:6px solid var(--ink);font-size:13px;color:var(--grey)}
+</style>
+</head>
+<body>
+<header>
+ <a class="back" href="index.html">← 回 24 家公司 Q3 財報</a>
+ <h1>Anthropic、Google、OpenAI 營運效率比較</h1>
+ <p>三家前沿模型公司的 token 價格與服務量、每一美元成本與算力換到多少營收、企業 AI 支出流向誰、手上現金與未來一年的算力帳單，以及各自的模型策略。Google 的財報是整個 Alphabet，模型業務沒有單獨揭露，所以部分指標用 Google Cloud 或全公司代替，已在各格註明。資料截至 2026 年 12 月 13 日。</p>
+ <p style="margin-top:8px">標籤：<span class="tag d">揭露</span> 公司財報或官方公告　<span class="tag">報導</span> 媒體或第三方報導，公司未證實　<span class="tag e">推算</span> 本頁用公開數字算出</p>
+</header>
+<nav aria-label="頁內章節"><div>
+ <a href="#sum">重點</a><a href="#tbl">指標總表</a><a href="#tok">Token 效率</a><a href="#eff">營收效率</a><a href="#share">支出份額</a><a href="#cash">現金與算力</a><a href="#strat">模型策略</a><a href="#src">來源</a>
+</div></nav>
+<main>
+
+<h2 id="sum">重點</h2>
+<div class="key">
+ <div><b>Anthropic：最會把算力變成營收</b><p>第三季營收 169.6 億美元，算力支出 98.6 億，每 1 美元算力換回約 1.72 美元營收，營業虧損只占營收 3%。拿走企業 LLM API 支出的 55%，是 OpenAI 的 1.8 倍、Google 的 6 倍。代價是 8,954 億美元的算力承諾，約為年化營收的 11 倍。</p></div>
+ <div><b>OpenAI：用戶最多，但每美元效率最差</b><p>第三季營收約 100 億美元，調整後營業虧損約 109 億，每 1 美元營運成本只換回約 0.48 美元營收。實收 token 均價一年內跌超過 60%，年化營收 11 月停在約 500 億美元，2026 年燒錢約 450 億。算力承諾約 7,500 億美元，為年化營收的 15 倍。</p></div>
+ <div><b>Google：最便宜的 token、最厚的現金，但 API 份額最小</b><p>旗艦 Gemini 4 每美元可買的 token 是另兩家的 2 倍，API 每分鐘約 320 億 tokens。現金與有價證券 2,651 億美元，本業仍賺錢。企業 API 份額卻從 21% 掉到 9%，改靠賣 TPU 與 Google Cloud 向對手收錢（雲端未完成訂單 5,610 億美元）。</p></div>
+</div>
+
+<h2 id="tbl">指標總表</h2>
+<p class="lede">年化營收為各公司最近一次可得的數字，時間點不同。Alphabet 欄以全公司數字為主，模型業務無法拆出。</p>
+<div class="tw"><table>
+<thead><tr><th scope="col">指標</th><th scope="col">Anthropic（ANT）</th><th scope="col">Google（Alphabet）</th><th scope="col">OpenAI（未上市）</th></tr></thead>
+<tbody>
+<tr class="grp"><th colspan="4">規模與成長</th></tr>
+<tr><th scope="row">最新年化營收</th>
+ <td><span class="v">約 810 億美元 <span class="tag d">揭露</span></span><span class="n">2026/10/31，IPO 公開說明書</span></td>
+ <td><span class="v">Cloud 約 1,228 億美元 <span class="tag e">推算</span></span><span class="n">Q3 Cloud 營收 307 億 × 4；Gemini 營收未單獨揭露</span></td>
+ <td><span class="v">約 500 億美元 <span class="tag">報導</span></span><span class="n">11 月底，WSJ；較 9 月底持平，低於內部目標約 620 億</span></td></tr>
+<tr><th scope="row">第三季營收與成長</th>
+ <td><span class="v">169.6 億美元 <span class="tag d">揭露</span></span><span class="n">季增 47%（Q2 115.6 億）</span></td>
+ <td><span class="v">Cloud 307 億美元 <span class="tag d">揭露</span></span><span class="n">年增 103%；Alphabet 全公司 1,276 億，年增 25%</span></td>
+ <td><span class="v">約 100 億美元 <span class="tag">報導</span></span><span class="n">季增約 50%（Q2 約 67 億），Bloomberg</span></td></tr>
+<tr><th scope="row">用戶與客戶</th>
+ <td><span class="v">年付 10 萬美元以上客戶 11,900+ <span class="tag d">揭露</span></span><span class="n">100 萬美元以上 1,900+；前五大客戶占營收約 25%</span></td>
+ <td><span class="v">Gemini App 10 億用戶 <span class="tag d">揭露</span></span><span class="n">Q3 法說會</span></td>
+ <td><span class="v">週活 12 億 <span class="tag d">揭露</span></span><span class="n">付費用戶近 1 億（報導）；廣告年化約 30 億美元（報導）</span></td></tr>
+<tr class="grp"><th colspan="4">獲利能力</th></tr>
+<tr><th scope="row">毛利率</th>
+ <td><span class="v">85.5% <span class="tag d">揭露</span></span><span class="n">2026 前三季；訓練算力多列在研發，不在營業成本</span></td>
+ <td><span class="v">Cloud 營業利益率 36.2% <span class="tag d">揭露</span></span><span class="n">Alphabet 營業利益率 31.8%（推算）</span></td>
+ <td><span class="v">約 33%（2025 年）<span class="tag">報導</span></span><span class="n">The Information；2026 年未有可靠數字</span></td></tr>
+<tr><th scope="row">第三季營業利益率</th>
+ <td><span class="v">−3.3% <span class="tag e">推算</span></span><span class="n">營業虧損 5.67 億 ÷ 營收 169.6 億</span></td>
+ <td><span class="v">+31.8% <span class="tag e">推算</span></span><span class="n">營業利益 405.8 億 ÷ 營收 1,275.8 億</span></td>
+ <td><span class="v">約 −109% <span class="tag">報導</span></span><span class="n">調整後，不含股票酬勞，WSJ</span></td></tr>
+<tr><th scope="row">自由現金流</th>
+ <td><span class="v">+56 億美元 <span class="tag d">揭露</span></span><span class="n">2026 前三季</span></td>
+ <td><span class="v">Q3 −91 億美元 <span class="tag d">揭露</span></span><span class="n">資本支出 514 億超過營業現金流 423 億</span></td>
+ <td><span class="v">2026 年燒錢約 450 億美元 <span class="tag">報導</span></span><span class="n">年初計畫 250 億，The Information</span></td></tr>
+<tr class="grp"><th colspan="4">現金與算力</th></tr>
+<tr><th scope="row">現金</th>
+ <td><span class="v">約 2,110 億美元 <span class="tag e">推算</span></span><span class="n">9/30 現金與短投 1,318 億（揭露）＋ IPO 募得約 794 億（9.56 億股 × 83 美元，未扣費用）</span></td>
+ <td><span class="v">2,651 億美元 <span class="tag d">揭露</span></span><span class="n">9/30 現金與有價證券，含 904 億持股；長期負債 1,251 億</span></td>
+ <td><span class="v">1,000–1,300 億美元 <span class="tag">報導</span></span><span class="n">各報導口徑不同；11 月新一輪已到位約 110 億</span></td></tr>
+<tr><th scope="row">未來一年算力帳單</th>
+ <td><span class="v">698 億美元 <span class="tag d">揭露</span></span><span class="n">2026/9/30 起 12 個月內到期的承諾（含 43 億附條件）</span></td>
+ <td><span class="v">2027 資本支出「顯著高於」2026 <span class="tag d">揭露</span></span><span class="n">2026 年指引 1,950–2,050 億美元</span></td>
+ <td><span class="v">未揭露；2027 年現金流出約 400 億 <span class="tag">報導</span></span><span class="n">FT：2026–2030 算力與基礎設施約 8,560 億</span></td></tr>
+<tr><th scope="row">算力承諾總額</th>
+ <td><span class="v">8,954 億美元 <span class="tag d">揭露</span></span><span class="n">其中 2,138 億可終止或附條件；2030 年底前約 4,475 億</span></td>
+ <td><span class="v">採購承諾 9,240 億美元 <span class="tag d">揭露</span></span><span class="n">另有雲端未完成訂單 5,610 億（賣方）</span></td>
+ <td><span class="v">約 7,500 億美元 <span class="tag">報導</span></span><span class="n">至 2030 年；Stargate、Oracle、Microsoft、Nvidia、AMD、Broadcom、AWS</span></td></tr>
+<tr><th scope="row">算力承諾 ÷ 年化營收</th>
+ <td><span class="v">約 11 倍 <span class="tag e">推算</span></span><span class="n">8,954 ÷ 810</span></td>
+ <td><span class="v">約 1.8 倍 <span class="tag e">推算</span></span><span class="n">9,240 ÷（1,276 × 4）</span></td>
+ <td><span class="v">約 15 倍 <span class="tag e">推算</span></span><span class="n">7,500 ÷ 500</span></td></tr>
+<tr><th scope="row">算力規模（GW）</th>
+ <td><span class="v">2026 年底約 5 GW，2027 年底約 10 GW <span class="tag">報導</span></span><span class="n">Google TPU、AWS Trainium、AMD MI450、Nvidia</span></td>
+ <td><span class="v">2026 年新增超過 1 GW <span class="tag">報導</span></span><span class="n">TPU 同時外賣給 Anthropic、Meta</span></td>
+ <td><span class="v">與 Anthropic 合計 2026 年底約 10 GW <span class="tag">報導</span></span><span class="n">SemiAnalysis 估兩家 2027 年再增約 12 GW</span></td></tr>
+</tbody></table></div>
+
+<h2 id="tok">Token 效率：一美元能買多少 token</h2>
+<p class="lede">以官方 API 標價計，依「3 份輸入 : 1 份輸出」加權成一個混合單價，再換算每 1 美元可買的 token 數。這是買方視角的價格效率，不是各家的推論成本。</p>
+<h3>旗艦模型，每 1 美元可買 token 數 <span class="tag e">推算</span></h3>
+<div class="bars" id="b-flag"></div>
+<h3>中階模型 <span class="tag e">推算</span></h3>
+<div class="bars" id="b-mid"></div>
+<h3>小模型 <span class="tag e">推算</span></h3>
+<div class="bars" id="b-small"></div>
+<p class="note">標價（每百萬 tokens，輸入 / 輸出）：Claude Fable 5.2 $8 / $40（11/9）、Sonnet 5.5 $2 / $10、Haiku 5.5 $0.10 / $0.50（提示 10 萬 token 以內）；GPT-6.2 Astra $8 / $40（11/17，較 GPT-6 降 20%）、GPT-6.2 Sol $2 / $10、GPT-6 Luna $0.10 / $0.50；Gemini 4 Argon / Carbon $4 / $20（12/1 起，原優惠價 $2 / $10）、Gemini 3.8 Flash $0.75 / $3.75（2027/1/1 起漲為 $1.50 / $7.50）、Gemini 3.1 Flash-Lite $0.25 / $1.50。快取輸入另有大幅折扣，未計入。</p>
+
+<h3>服務量與實收單價</h3>
+<div class="tw"><table>
+<thead><tr><th scope="col">指標</th><th scope="col">Anthropic</th><th scope="col">Google</th><th scope="col">OpenAI</th></tr></thead>
+<tbody>
+<tr><th scope="row">API 服務量</th>
+ <td><span class="v">未揭露</span><span class="n">營收 79% 來自用量計價，44% 經雲端市集（AWS、Google、Microsoft）</span></td>
+ <td><span class="v">每分鐘約 320 億 tokens <span class="tag d">揭露</span></span><span class="n">自家模型 API，季增 40%、年增 4 倍以上；約每天 46 兆</span></td>
+ <td><span class="v">每分鐘約 150 億 tokens <span class="tag d">揭露</span></span><span class="n">2026 年 3 月數字，之後未更新</span></td></tr>
+<tr><th scope="row">實收 token 均價</th>
+ <td><span class="v">未揭露</span><span class="n">旗艦標價與 OpenAI 相同，但同款智慧指數任務花費較高</span></td>
+ <td><span class="v">未揭露</span><span class="n">旗艦標價為另兩家的一半</span></td>
+ <td><span class="v">每百萬 tokens 約 $0.42 <span class="tag">報導</span></span><span class="n">3 月高點 $1.15，跌超過 60%；估計低於涵蓋折舊的損益兩平價約 $0.44</span></td></tr>
+</tbody></table></div>
+
+<h2 id="eff">營收效率：一美元成本或算力換多少營收</h2>
+<p class="lede">三家揭露口徑不同。Anthropic 單獨揭露算力支出；OpenAI 只有營業虧損；Alphabet 的資本支出是蓋資料中心的投資，不是當期費用，所以分開列。</p>
+<h3>每 1 美元營運成本帶來的營收（第三季）<span class="tag e">推算</span></h3>
+<div class="bars" id="b-opex"></div>
+<p class="note">營運成本＝營收 − 營業利益。Anthropic：169.6 ÷（169.6 + 5.67）。Alphabet：1,275.8 ÷（1,275.8 − 405.8）。OpenAI：約 100 ÷（100 + 109），用調整後營業虧損，不含股票酬勞，實際更低。</p>
+<h3>每 1 美元算力換回的營收 <span class="tag e">推算</span></h3>
+<div class="bars" id="b-comp"></div>
+<p class="note">Anthropic 用揭露的「算力與基礎設施費用」（Q3 98.6 億，含訓練）；前三季為 332.5 ÷ 188.1 ≈ 1.77。Google 用 Cloud 營收 ÷ Alphabet 全公司資本支出（307 ÷ 514），資本支出也支撐搜尋與 YouTube，故明顯低估。OpenAI 未揭露算力支出，只有報導的 2026 年推論成本約 141 億，對照 2026 年營收目標約 350 億，僅涵蓋推論、不含訓練，不可與另兩家直接比較，所以不畫。</p>
+
+<h2 id="share">客戶的 AI 支出流向誰</h2>
+<p class="lede">Menlo Ventures 2026 年企業 AI 調查（11/3 發布，資料至 9 月）：企業在「使用 AI」上的支出 1,768 億美元，年增 5.4 倍。其中模型 API 支出的分配如下。</p>
+<h3>企業 LLM API 支出份額 <span class="tag">報導</span></h3>
+<div class="bars" id="b-share"></div>
+<div class="tw"><table>
+<thead><tr><th scope="col">比率</th><th scope="col">2026</th><th scope="col">2025</th></tr></thead>
+<tbody>
+<tr><th scope="row">Anthropic : OpenAI : Google</th><td><span class="v">6.1 : 3.4 : 1 <span class="tag e">推算</span></span><span class="n">55% : 31% : 9%</span></td><td><span class="v">1.9 : 1.3 : 1 <span class="tag e">推算</span></span><span class="n">40% : 27% : 21%</span></td></tr>
+<tr><th scope="row">Anthropic ÷ OpenAI</th><td><span class="v">1.8 倍</span></td><td><span class="v">1.5 倍</span></td></tr>
+<tr><th scope="row">三家前沿實驗室占企業 AI 部署支出</th><td><span class="v">69% <span class="tag">報導</span></span><span class="n">約 1,220 億美元（推算）</span></td><td><span class="v">50%</span></td></tr>
+<tr><th scope="row">程式開發工具</th><td colspan="2"><span class="v">Claude Code 與 Codex 合占 70% <span class="tag">報導</span></span><span class="n">程式開發支出 340 億美元，其中約 240 億流向兩者</span></td></tr>
+</tbody></table></div>
+<p class="note">消費端則相反：ChatGPT 週活 12 億、Gemini App 10 億，Anthropic 未揭露用戶數。份額是第三方調查估計，不是公司揭露。</p>
+
+<h2 id="cash">現金與算力承諾</h2>
+<h3>手上現金（億美元）</h3>
+<div class="bars" id="b-cash"></div>
+<h3>未來一年算力帳單 ÷ 年化營收 <span class="tag e">推算</span></h3>
+<div class="bars" id="b-next"></div>
+<p class="note">Anthropic：未來 12 個月到期承諾 698 億 ÷ 年化營收 810 億。OpenAI 未揭露 12 個月承諾，這裡以報導的 2027 年現金流出約 400 億當作淨缺口，並非算力總額，僅供參考。Alphabet：2026 年資本支出指引中值 2,000 億 ÷ 年化營收約 5,103 億；2027 年將再「顯著增加」。</p>
+
+<h2 id="strat">模型發展策略</h2>
+<div class="grid3">
+ <div><h3>Anthropic</h3><p class="sum">企業與程式開發優先，高價、高毛利、多雲多晶片。</p><ul>
+  <li>產品線：Fable（頂級，長時間代理任務）、Opus、Sonnet、Haiku；資安用的 Mythos 只開放審核過的機構。</li>
+  <li>節奏最快：6 月 Fable 5 / Mythos 5，9–10 月一口氣推 Fable 5.1 與 Opus、Sonnet、Haiku 5.5，11/9 Fable 5.2 再降價 20%。</li>
+  <li>營收 79% 是 API 用量計價，44% 透過 AWS、Google Cloud、Microsoft 的雲端市集賣出；Claude Code、Cowork 帶動企業採用。</li>
+  <li>不做影像與影片生成，消費端規模小。</li>
+  <li>算力分散在 Google TPU（含 Broadcom 3.5 GW）、AWS Trainium（最多 5 GW）、AMD MI450（最多 2 GW）與 Nvidia，降低單一供應商風險。</li>
+ </ul></div>
+ <div><h3>Google</h3><p class="sum">垂直整合：自家 TPU、DeepMind、搜尋與 Android 通路，用低價搶量。</p><ul>
+  <li>Gemini 4 Argon（10/13 GA）與 Carbon（10/28 發表，發表時智慧指數第一）；Carbon 先給資安防禦單位。</li>
+  <li>價格最低：旗艦標價為另兩家一半，Flash 系列走大量低價，但 12/1 起旗艦漲價、1/1 起 Flash 漲價，開始收緊補貼。</li>
+  <li>通路是最大優勢：Gemini App 10 億用戶、Workspace、搜尋 AI 模式。</li>
+  <li>兩面押注：TPU 賣給 Anthropic、Meta，雲端未完成訂單 5,610 億美元，對手越成功 Google Cloud 越賺；但內部研究團隊與外部客戶搶算力。</li>
+  <li>弱點：企業 API 份額一年從 21% 掉到 9%；3.5 Pro 跳票，版本節奏較亂。</li>
+ </ul></div>
+ <div><h3>OpenAI</h3><p class="sum">消費者規模與全模態，自建 Stargate，以價格戰換市佔。</p><ul>
+  <li>GPT-6 家族：Astra（旗艦）、Sol（中階）、Luna（小）；9/3 推 GPT-6，6.1 Astra 因不穩定取消，11/17 推 6.2 並降價 20%。</li>
+  <li>6.2 市場反應冷淡，年化營收 11 月停在約 500 億美元，低於目標。</li>
+  <li>消費端最強：週活 12 億、付費近 1 億，加上廣告（年化約 30 億）、常駐個人代理 Dots、裝置。</li>
+  <li>企業營收已超過消費訂閱，Codex 與 Claude Code 正面競爭。</li>
+  <li>算力自建為主：Stargate、Oracle（4.5 GW）、Nvidia（10 GW）、AMD、Broadcom 自研晶片、AWS；承諾額為三家中相對營收最重，IPO 延到 2027 年。</li>
+ </ul></div>
+</div>
+
+<h2 id="src">來源</h2>
+<ol class="src">
+ <li><a href="https://sec-api.io/insights/anthropic-ant-s-1-and-s-1-a-ipo-filings-analysis-q3-2026-revenue-17-0bn-and-895bn-compute-commitments">Anthropic S-1/A 分析（sec-api.io）</a></li>
+ <li><a href="https://www.anthropic.com/news/anthropic-prices-initial-public-offering">Anthropic IPO 定價公告</a></li>
+ <li><a href="https://www.rhinorank.io/blog/claude-ai-stats/">Claude 統計（年化營收引自 424B4）</a></li>
+ <li><a href="https://cryptobriefing.com/anthropic-10-gw-compute-capacity-2027/">Anthropic 2027 年算力目標（Crypto Briefing）</a></li>
+ <li><a href="https://fourweekmba.com/ai-openai-anthropic-to-buy-30-of-worlds-new-compute-in-2027/">OpenAI 與 Anthropic 2027 年算力（SemiAnalysis 估計）</a></li>
+ <li><a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q3/GOOG-10-Q-Q3-2026.pdf">Alphabet 2026 Q3 10-Q</a></li>
+ <li><a href="https://mediarelease.co/us/mr02427-alphabet-q3-2026-earnings-sundar-pichai-gemini-cloud-28102026.html">Alphabet Q3 法說會 CEO 談話</a></li>
+ <li><a href="https://247wallst.com/investing/2026/10/29/alphabet-raised-41-billion-in-one-quarter-to-pay-for-ai/">Alphabet 現金、負債與資本支出（24/7 Wall St.）</a></li>
+ <li><a href="https://fourweekmba.com/ai-googles-commitments-hit-924b-1-65x-its-cloud-backlog/">Google 採購承諾與雲端未完成訂單（FourWeekMBA）</a></li>
+ <li><a href="https://thenextweb.com/news/google-tpu-compute-internal-researchers-anthropic">Google TPU 外賣與內部算力分配（TNW）</a></li>
+ <li><a href="https://finance.yahoo.com/technology/ai/articles/openai-burning-45-billion-80-142820943.html">OpenAI 2026 年燒錢 450 億（Yahoo / 24/7 Wall St.）</a></li>
+ <li><a href="https://www.tokenpost.com/news/business/68487">OpenAI 年化營收停在約 500 億、token 均價（TokenPost）</a></li>
+ <li><a href="https://aibusinessweekly.net/p/openai-statistics">OpenAI 統計彙整（營收、用戶、虧損）</a></li>
+ <li><a href="https://safeguard.sh/resources/blog/openai-gross-margin-and-inference-spend-what-has-been-reported">OpenAI 毛利率與推論支出報導彙整</a></li>
+ <li><a href="https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/">Menlo Ventures：2026 State of Enterprise AI</a></li>
+ <li><a href="https://www.maximem.ai/blog/llm-api-pricing-comparison-2026">LLM API 價格比較（Maximem）</a></li>
+ <li><a href="https://www.maximem.ai/blog/gemini-api-pricing-2026">Gemini API 價格（Maximem，12/1 更新）</a></li>
+ <li><a href="https://aicatchup.com/news/claude-fable-5-2-pricing-access-model-choice">Claude Fable 5.2 價格</a></li>
+ <li><a href="https://www.siliconreport.com/openai-releases-gpt-6-2-astra-and-sol-cutting-astra-api-rates-20">GPT-6.2 Astra 與 Sol 發表、降價</a></li>
+ <li><a href="https://www.deccanchronicle.com/amp/technology/openai-unveils-low-cost-ai-model-a-day-after-shelving-astra-upgrade-1991876">OpenAI 取消 GPT-6.1 Astra（Deccan Chronicle）</a></li>
+ <li><a href="https://pavlo.sh/blog/claude-vs-gpt-vs-gemini-vs-open-weight-models-late-2026-update">三家 2026 年底模型線比較</a></li>
+</ol>
+</main>
+<footer>「推算」由公開數字計算，「報導」為媒體或第三方估計，公司未證實。三家揭露口徑不同（Anthropic 為上市公司新揭露、Alphabet 未拆出模型業務、OpenAI 未上市），比率僅供方向判斷。本頁為資料整理，不構成投資建議。</footer>
+<script>
+{
+const D={
+ flag:[['Gemini 4 Argon / Carbon',125000,1],['Claude Fable 5.2',62500,0],['GPT-6.2 Astra',62500,0]],
+ mid:[['Gemini 3.8 Flash',666667,1],['Claude Sonnet 5.5',250000,0],['GPT-6.2 Sol',250000,0]],
+ small:[['Claude Haiku 5.5',5000000,1],['GPT-6 Luna',5000000,1],['Gemini 3.1 Flash-Lite',1777778,0]],
+ opex:[['Alphabet',1.47,1],['Anthropic',0.97,0],['OpenAI',0.48,0]],
+ comp:[['Anthropic',1.72,1],['Google Cloud',0.60,0]],
+ share:[['Anthropic',55,1],['OpenAI',31,0],['Google',9,0],['其他',5,0]],
+ cash:[['Alphabet',2651,1],['Anthropic',2110,0],['OpenAI',1150,0]],
+ next:[['Anthropic',86,1],['Alphabet',39,0],['OpenAI',80,0]]
+};
+const F={
+ flag:v=>`${(v/1000).toLocaleString('zh-TW',{maximumFractionDigits:0})}K`,
+ opex:v=>`$${v.toFixed(2)}`,comp:v=>`$${v.toFixed(2)}`,
+ share:v=>`${v}%`,cash:v=>v.toLocaleString('zh-TW'),next:v=>`${v}%`
+};
+F.mid=F.flag;F.small=v=>v>=1e6?`${(v/1e6).toFixed(2).replace(/\.?0+$/,'')}M`:F.flag(v);
+const L={cash:{OpenAI:'1,000–1,300'},next:{OpenAI:'約 80%*'}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+for(const [k,rows] of Object.entries(D)){
+ const el=document.getElementById('b-'+k);if(!el)continue;
+ const max=Math.max(...rows.map(r=>r[1]));
+ el.innerHTML=rows.map(([n,v,hi])=>`<div class="br${hi?' hi':''}"><span class="lb" title="${esc(n)}">${esc(n)}</span><span class="tr"><i style="width:${(v/max*100).toFixed(1)}%"></i></span><span class="val">${esc((L[k]&&L[k][n])||F[k](v))}</span></div>`).join('');
+}
+}
+</script>
+</body>
+</html>
